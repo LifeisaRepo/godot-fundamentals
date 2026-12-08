@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://kopirrd5qm0q"]
+[gd_scene load_steps=4 format=3 uid="uid://kopirrd5qm0q"]
 
 [ext_resource type="Script" uid="uid://b2x0jx7dfugix" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="AudioStream" uid="uid://behhrb2fb7wjn" path="res://AudioAssets/pop.ogg" id="2_4gyqm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7xaro"]
 size = Vector2(64, 64)
@@ -13,5 +14,9 @@ shape = SubResource("RectangleShape2D_7xaro")
 
 [node name="Polygon2D" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_4gyqm")
+volume_db = -2.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
